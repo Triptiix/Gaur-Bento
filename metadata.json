@@ -1,0 +1,6 @@
+{
+  "name": "Gaur Bento",
+  "description": "Gaur Bento - A premium, high-converting investor-grade lead-generation website for luxury studio apartments in Yamuna Expressway.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Represents an individual investor lead or inquiry",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "budget": {
+          "type": "string"
+        },
+        "timeline": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "investment",
+            "self_use",
+            "undecided"
+          ]
+        },
+        "nriStatus": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Inquiry",
+            "Contacted",
+            "Meeting Scheduled",
+            "Negotiation",
+            "Closed Sold",
+            "Closed Lost"
+          ]
+        },
+        "remarks": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "phone",
+        "budget",
+        "timeline",
+        "purpose",
+        "nriStatus",
+        "status",
+        "remarks",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "A collection containing lead registrations generated via the pre-launch portal"
+    }
+  }
+}

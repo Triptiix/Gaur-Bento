@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Premium Brands Colors */
+  --color-gold-50: #FAF8F2;
+  --color-gold-100: #F4EEDF;
+  --color-gold-200: #E6D9BE;
+  --color-gold-300: #D8C39B;
+  --color-gold-400: #C9AD77;
+  --color-gold-500: #C5A059;       /* Accent Gold */
+  --color-gold-600: #9E7F46;
+  --color-gold-700: #775F34;
+  --color-gold-800: #4F3F23;
+  --color-gold-900: #2A2212;
+
+  --color-charcoal-50: #F6F6F6;
+  --color-charcoal-100: #ECECEC;
+  --color-charcoal-200: #E0E0E0;
+  --color-charcoal-300: #B1B1B1;
+  --color-charcoal-400: #686868;
+  --color-charcoal-500: #424242;
+  --color-charcoal-800: #1C1C1C;
+  --color-charcoal-900: #121212;   /* Midnight Charcoal */
+  --color-charcoal-950: #0B0B0B;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-charcoal-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-700);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-500);
+}
+
+/* HTML-specific defaults for clean typography selection */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Luxury backdrop filters */
+.backdrop-blur-luxury {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Lenis smooth scrolling compatibility */
+html.lenis, html.lenis-under-construction {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+
+    function isBroker() {
+      return isSignedIn() && (
+        request.auth.token.email == 'priyanshukumar10331@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'phone', 'budget', 'timeline', 'purpose', 'nriStatus', 'status', 'remarks', 'createdAt']) &&
+             data.keys().size() == 11 &&
+             data.id is string && data.id.size() <= 128 &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 200 &&
+             data.phone is string && data.phone.size() > 0 && data.phone.size() <= 64 &&
+             data.budget is string && data.budget.size() > 0 && data.budget.size() <= 100 &&
+             data.timeline is string && data.timeline.size() > 0 && data.timeline.size() <= 100 &&
+             data.purpose in ['investment', 'self_use', 'undecided'] &&
+             data.nriStatus is bool &&
+             data.status in ['Inquiry', 'Contacted', 'Meeting Scheduled', 'Negotiation', 'Closed Sold', 'Closed Lost'] &&
+             data.remarks is string && data.remarks.size() <= 1000 &&
+             data.createdAt is string;
+    }
+
+    // Leads secure collection rules
+    match /leads/{leadId} {
+      allow get, list, delete: if isBroker();
+      allow create: if isValidId(leadId) && isValidLead(request.resource.data);
+      allow update: if isBroker() && (
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.createdAt == resource.data.createdAt
+      );
+    }
+
+    // Administrators roster definitions
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if isBroker();
+    }
+  }
+}
